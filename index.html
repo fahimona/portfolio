@@ -13,7 +13,7 @@
    Coolors palette harmony, Liquid Glass cards, Uiverse-inspired buttons (own CSS),
    MotionSites-style interactive hero, GradientDeck design-token approach */
 :root{
-  --bg:#070a18; --ink:#f4f6ff; --muted:#aab4d6;
+  --bg:#070a18; --ink:#f4f6ff; --muted:#b8c2e2;
   --hue:45; --accent:hsl(var(--hue) 92% 63%); --accent2:hsl(calc(var(--hue) + 42) 92% 66%); --gold:var(--accent); --coral:#ff6b6b; --teal:#2ec4b6; --violet:#7b61ff; --blue:#4f8cff;
   --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
   --line:rgba(255,255,255,.14); --radius:22px;
@@ -23,6 +23,7 @@ html{scroll-behavior:smooth}
 body{transition:--hue .5s;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 ::selection{background:var(--gold);color:#171106}
 a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 /* aurora gradient mesh */
 .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
@@ -40,7 +41,7 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0
 .navlinks{display:flex;gap:22px;font-size:.95rem;color:var(--muted);flex-wrap:wrap}
 .navlinks a{position:relative;padding:2px 0}
 .navlinks a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
-.navlinks a:hover{color:#fff}.navlinks a:hover::after{width:100%}
+.navlinks a:hover{color:var(--ink)}.navlinks a:hover::after{width:100%}
 .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;font-size:.98rem;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;will-change:transform}
 .btn-gold{background:linear-gradient(120deg,var(--accent),var(--accent2),var(--coral));background-size:180% 100%;color:#1c1204;box-shadow:0 10px 30px hsl(var(--hue) 92% 58% / .32)}
 .btn-gold:hover{background-position:90% 0;box-shadow:0 14px 38px rgba(255,130,90,.42)}
@@ -59,9 +60,9 @@ h1 .grad{background:linear-gradient(92deg,var(--gold),var(--coral),var(--violet)
 .word{display:inline-block;opacity:0;transform:translateY(26px) rotate(2deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero p{max-width:640px;margin:22px 0 30px;color:var(--muted);font-size:1.08rem}
-.hero p b{color:#fff}
+.hero p b{color:var(--ink)}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
-.trust{margin-top:30px;color:var(--muted);font-size:.93rem}.trust b{color:#fff}
+.trust{margin-top:30px;color:var(--muted);font-size:.93rem}.trust b{color:var(--ink)}
 .stats{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
 .stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 18px;backdrop-filter:blur(12px);min-width:118px}
 .stat b{font-family:Sora,sans-serif;font-size:1.45rem;display:block;line-height:1.1}
@@ -89,7 +90,7 @@ h1 .grad{background:linear-gradient(92deg,var(--gold),var(--coral),var(--violet)
 @keyframes scroll{to{transform:translateX(-50%)}}
 section{padding:62px 0;position:relative;z-index:2}
 .sec-head{text-align:center;margin-bottom:38px}
-.kicker{color:var(--gold);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:.76rem}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.76rem}
 .sec-head h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,4vw,2.45rem);font-weight:800;margin-top:6px}
 .sec-head p{color:var(--muted);max-width:620px;margin:10px auto 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(242px,1fr));gap:20px;perspective:1100px}
@@ -141,7 +142,7 @@ footer a:hover{color:var(--gold)}
 #lamp .hint{display:block;margin-top:1px;font-size:.66rem;font-weight:700;letter-spacing:.6px;color:hsl(var(--hue) 92% 74%);text-shadow:0 2px 8px rgba(0,0,0,.8);transition:color .45s;white-space:nowrap}
 .icon svg{stroke:var(--accent);transition:stroke .45s}
 .price,.kicker,.channel .where,.logo span,.marquee b{transition:color .45s}
-@media(max-width:560px){#lamp{top:70px;right:2px;transform:scale(.68);transform-origin:top right}}
+@media(max-width:560px){#lamp{top:66px;right:0;transform:scale(.6);transform-origin:top right}.hero{padding-top:104px}.badge{max-width:calc(100vw - 120px);font-size:.78rem}}
 /* Liquid Glass OTP demo (Fahim Learn, original CSS/JS approximation) */
 .otp-box{max-width:660px;margin:0 auto;text-align:center;border-radius:30px;padding:42px 24px 36px;position:relative;overflow:hidden;background:linear-gradient(150deg,var(--glass2),var(--glass));border:1px solid var(--line);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 22px 52px rgba(0,0,0,.3)}
 .otp-box::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,hsl(var(--hue) 92% 63% / .22),transparent);filter:blur(24px);pointer-events:none}
@@ -176,7 +177,7 @@ footer a:hover{color:var(--gold)}
 .ba-copy h3{font-family:Sora,sans-serif;font-size:1.35rem;margin-bottom:12px}
 .ba-copy p{color:var(--muted);margin-bottom:16px}
 .ba-copy li{color:var(--muted);margin:0 0 10px 20px}
-.ba-copy li b{color:#fff}
+.ba-copy li b{color:var(--ink)}
 .ba-stage{justify-self:center;text-align:center}
 .ba-phone{--pos:50%;position:relative;width:min(300px,84vw);aspect-ratio:9/16;border-radius:36px;border:1px solid rgba(255,255,255,.3);overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;background:#111}
 .ba-phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:20px;border-radius:999px;background:#05070f;z-index:6}
@@ -258,7 +259,7 @@ footer a:hover{color:var(--gold)}
 
 <div class="wrap"><section class="hero">
   <div>
-    <div class="badge"><i></i>🎬 Video Editor &amp; Story Creator · Bangladesh</div>
+    <div class="badge"><i></i>Video Editor &amp; Story Creator · Bangladesh</div>
     <h1><span class="word" style="animation-delay:.05s">Short</span> <span class="word" style="animation-delay:.15s">videos</span> <span class="word" style="animation-delay:.25s">that</span><br><span class="word grad" style="animation-delay:.4s">stop the scroll.</span></h1>
     <p>I'm <b>Fahim Hossen</b>. I edit YouTube Shorts and Reels with big captions and strong hooks, create original cartoon and emotional story videos, and handle accurate Excel data entry — fast, clean, and ready to post.</p>
     <div class="cta">
@@ -347,10 +348,10 @@ footer a:hover{color:var(--gold)}
 <section id="why"><div class="wrap">
   <div class="sec-head reveal"><div class="kicker">Why Me</div><h2>Built like a creator, delivered like a pro</h2></div>
   <div class="why">
-    <div class="item reveal"><h3>🎯 Hook first</h3><p>Every video opens with a hook in the first 3 seconds and on-screen text of 6 words or less — made for the feed, not the shelf.</p></div>
-    <div class="item reveal"><h3>🔊 Voice, caption, visual in sync</h3><p>What is spoken is what is on screen, word by word. No drifting captions, no mismatched scenes.</p></div>
-    <div class="item reveal"><h3>🧠 Stories that make sense</h3><p>Every prop and payoff has a visible setup. If a viewer would ask "why is that there?", I fix it before delivery.</p></div>
-    <div class="item reveal"><h3>📅 I publish daily myself</h3><p>I run my own YouTube channel and two Facebook Pages with daily uploads — I test on my own audience first.</p></div>
+    <div class="item reveal"><h3>Hook first</h3><p>Every video opens with a hook in the first 3 seconds and on-screen text of 6 words or less — made for the feed, not the shelf.</p></div>
+    <div class="item reveal"><h3>Voice, caption, visual in sync</h3><p>What is spoken is what is on screen, word by word. No drifting captions, no mismatched scenes.</p></div>
+    <div class="item reveal"><h3>Stories that make sense</h3><p>Every prop and payoff has a visible setup. If a viewer would ask "why is that there?", I fix it before delivery.</p></div>
+    <div class="item reveal"><h3>I publish daily myself</h3><p>I run my own YouTube channel and two Facebook Pages with daily uploads — I test on my own audience first.</p></div>
   </div>
 </div></section>
 
