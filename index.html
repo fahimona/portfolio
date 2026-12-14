@@ -142,6 +142,34 @@ footer a:hover{color:var(--gold)}
 .icon svg{stroke:var(--accent);transition:stroke .45s}
 .price,.kicker,.channel .where,.logo span,.marquee b{transition:color .45s}
 @media(max-width:560px){#lamp{top:70px;right:2px;transform:scale(.68);transform-origin:top right}}
+/* Liquid Glass OTP demo (Fahim Learn, original CSS/JS approximation) */
+.otp-box{max-width:660px;margin:0 auto;text-align:center;border-radius:30px;padding:42px 24px 36px;position:relative;overflow:hidden;background:linear-gradient(150deg,var(--glass2),var(--glass));border:1px solid var(--line);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 22px 52px rgba(0,0,0,.3)}
+.otp-box::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,hsl(var(--hue) 92% 63% / .22),transparent);filter:blur(24px);pointer-events:none}
+.otp-box h3{font-family:Sora,sans-serif;font-size:1.25rem;position:relative}
+.otp-box p{color:var(--muted);font-size:.95rem;margin:8px auto 4px;max-width:480px;position:relative}
+.otp-box p b{color:var(--accent);letter-spacing:2px}
+.otp-slots{display:flex;justify-content:center;gap:10px;margin:28px auto 8px;position:relative;transition:gap .55s cubic-bezier(.2,.9,.25,1.2)}
+.otp-slots::before{content:"";position:absolute;inset:6px 4%;background:linear-gradient(90deg,hsl(var(--hue) 92% 63% / .34),hsl(calc(var(--hue) + 42) 92% 66% / .34));filter:blur(18px);border-radius:999px;opacity:.55;pointer-events:none}
+.otp-slot{width:min(58px,13vw);aspect-ratio:.82;text-align:center;font-family:Sora,sans-serif;font-size:1.55rem;font-weight:800;color:var(--ink);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.3);border-radius:18px;backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -12px 22px hsl(var(--hue) 92% 63% / .12),0 12px 28px rgba(0,0,0,.3);outline:none;caret-color:var(--accent);position:relative;transition:border-color .25s,box-shadow .25s,background .35s,border-radius .55s}
+.otp-slot:focus{border-color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 3px hsl(var(--hue) 92% 63% / .28),0 14px 32px hsl(var(--hue) 92% 63% / .3)}
+.otp-slot.filled{border-color:hsl(var(--hue) 92% 70% / .85);background:linear-gradient(160deg,hsl(var(--hue) 92% 63% / .3),rgba(255,255,255,.06))}
+.otp-slot.pop{animation:otp-pop .5s cubic-bezier(.2,1.6,.35,1)}
+@keyframes otp-pop{0%{transform:scale(.82)}55%{transform:scale(1.14)}78%{transform:scale(.97)}100%{transform:scale(1)}}
+.otp-line{height:5px;max-width:430px;margin:16px auto 6px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;position:relative}
+.otp-line i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 16px hsl(var(--hue) 92% 63% / .8);transition:width .45s cubic-bezier(.2,.9,.25,1.15)}
+.otp-status{min-height:1.7em;font-weight:700;position:relative}
+.otp-status.ok{color:#4ade80}.otp-status.err{color:#ff7b7b}
+.otp-check{width:74px;height:74px;margin:4px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:800;color:#062b16;background:radial-gradient(circle at 32% 28%,#bbf7d0,#4ade80 62%,#16a34a);box-shadow:0 0 0 8px rgba(74,222,128,.16),0 18px 42px rgba(74,222,128,.4);transform:scale(0);transition:transform .55s cubic-bezier(.2,1.7,.35,1)}
+.otp-box.success .otp-slots{gap:2px}
+.otp-box.success .otp-slot{border-color:rgba(74,222,128,.9);background:linear-gradient(160deg,rgba(74,222,128,.42),rgba(74,222,128,.12));border-radius:50%}
+.otp-box.success .otp-line i{background:linear-gradient(90deg,#4ade80,#22c55e)}
+.otp-box.success .otp-check{transform:scale(1)}
+.otp-box.wrong .otp-slots{animation:otp-shake .45s ease}
+.otp-box.wrong .otp-slot{border-color:rgba(255,107,107,.9);background:linear-gradient(160deg,rgba(255,107,107,.32),rgba(255,107,107,.08))}
+@keyframes otp-shake{18%{transform:translateX(-9px)}38%{transform:translateX(8px)}58%{transform:translateX(-6px)}78%{transform:translateX(4px)}}
+.otp-reset{margin-top:14px;cursor:pointer;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:10px 22px;border-radius:999px;font:700 .92rem Inter,sans-serif;backdrop-filter:blur(10px);transition:border-color .2s,color .2s;position:relative}
+.otp-reset:hover{border-color:var(--accent);color:var(--accent)}
+.otp-reset:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.word{opacity:1;transform:none}}
 </style>
 </head>
@@ -283,6 +311,26 @@ footer a:hover{color:var(--gold)}
   </div>
 </div></section>
 
+<section id="playground"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Playground</div><h2>Try it: Liquid Glass OTP</h2><p>A little interactive demo of the motion craft I can build for your site. Demo only — never type a real code here.</p></div>
+  <div class="otp-box reveal" id="otpBox">
+    <h3>Enter the demo code</h3>
+    <p>Hint: try <b>123456</b>. Watch the glass slots melt together when you get it right.</p>
+    <div class="otp-slots" id="otpSlots" role="group" aria-label="Liquid Glass OTP demo, six digit code">
+      <input class="otp-slot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 1 of 6">
+      <input class="otp-slot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 2 of 6">
+      <input class="otp-slot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 3 of 6">
+      <input class="otp-slot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 4 of 6">
+      <input class="otp-slot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 5 of 6">
+      <input class="otp-slot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Digit 6 of 6">
+    </div>
+    <div class="otp-line" aria-hidden="true"><i id="otpLine"></i></div>
+    <div class="otp-check" aria-hidden="true">✓</div>
+    <div class="otp-status" id="otpStatus" role="status" aria-live="polite"></div>
+    <button class="otp-reset" id="otpReset" type="button">Reset demo</button>
+  </div>
+</div></section>
+
 <section><div class="wrap"><div class="cta-box reveal">
   <h2>Let's make your next video<br>the one people finish.</h2>
   <p>Order a gig on Fiverr, or send me a message there with your idea — I reply personally.</p>
@@ -337,6 +385,49 @@ if(!reduced && matchMedia('(pointer:fine)').matches){
     document.documentElement.style.setProperty('--hue',hues[i][0]);
     lamp.setAttribute('aria-label','Pull the cord to change site color, current '+hues[i][1]);
     if(!reduced){lamp.classList.remove('pulling');void lamp.offsetWidth;lamp.classList.add('pulling');}
+  });
+})();
+// Liquid Glass OTP demo (demo code only, nothing is sent or stored)
+(function(){
+  var box=document.getElementById('otpBox');
+  var slots=Array.prototype.slice.call(document.querySelectorAll('.otp-slot'));
+  var line=document.getElementById('otpLine');
+  var status=document.getElementById('otpStatus');
+  var DEMO='123456';
+  function code(){return slots.map(function(s){return s.value}).join('')}
+  function refresh(popEl){
+    var filled=slots.filter(function(s){return s.value}).length;
+    slots.forEach(function(s){s.classList.toggle('filled',!!s.value)});
+    line.style.width=(filled/slots.length*100)+'%';
+    if(popEl && !reduced){popEl.classList.remove('pop');void popEl.offsetWidth;popEl.classList.add('pop')}
+    if(filled<slots.length){box.classList.remove('success','wrong');status.textContent='';status.className='otp-status';return}
+    if(code()===DEMO){box.classList.remove('wrong');box.classList.add('success');status.textContent='✓ Verified';status.className='otp-status ok'}
+    else{box.classList.remove('success');box.classList.remove('wrong');void box.offsetWidth;box.classList.add('wrong');status.textContent='Incorrect code — try 123456';status.className='otp-status err'}
+  }
+  slots.forEach(function(slot,i){
+    slot.addEventListener('input',function(){
+      slot.value=slot.value.replace(/\D/g,'').slice(-1);
+      refresh(slot);
+      if(slot.value && i<slots.length-1)slots[i+1].focus();
+    });
+    slot.addEventListener('keydown',function(e){
+      if(e.key==='Backspace' && !slot.value && i>0){e.preventDefault();slots[i-1].focus();slots[i-1].value='';refresh()}
+      else if(e.key==='ArrowLeft' && i>0){e.preventDefault();slots[i-1].focus()}
+      else if(e.key==='ArrowRight' && i<slots.length-1){e.preventDefault();slots[i+1].focus()}
+    });
+    slot.addEventListener('paste',function(e){
+      e.preventDefault();
+      var digits=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,slots.length);
+      digits.split('').forEach(function(d,j){if(slots[j])slots[j].value=d});
+      if(!digits)return;
+      refresh(slots[Math.min(digits.length,slots.length)-1]);
+      slots[Math.min(digits.length,slots.length-1)].focus();
+    });
+    slot.addEventListener('focus',function(){slot.select()});
+  });
+  document.getElementById('otpReset').addEventListener('click',function(){
+    slots.forEach(function(s){s.value=''});
+    refresh();slots[0].focus();
   });
 })();
 </script>
