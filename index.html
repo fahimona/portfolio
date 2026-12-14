@@ -261,9 +261,35 @@ footer a:hover{color:var(--gold)}
 section[id]{scroll-margin-top:84px}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.word{opacity:1;transform:none}}
+
+/* cinematic animated upgrade (Tesla-style premium hero, original) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--coral));box-shadow:0 0 14px hsl(var(--hue) 92% 63%/.8)}
+.hero{min-height:min(92vh,900px);position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-40px -8vw auto;height:110%;z-index:-1;background:radial-gradient(720px 460px at 72% 42%,hsl(var(--hue) 92% 60%/.24),transparent 62%),radial-gradient(560px 380px at 18% 18%,rgba(123,97,255,.22),transparent 65%);filter:blur(6px)}
+.streak{position:absolute;height:2px;width:46vw;max-width:620px;border-radius:99px;background:linear-gradient(90deg,transparent,hsl(var(--hue) 95% 72%/.85),transparent);filter:blur(.4px);opacity:.55;z-index:-1;animation:streak 7s ease-in-out infinite alternate;pointer-events:none}
+.streak.s1{top:16%;right:-6%;transform:rotate(-14deg)}
+.streak.s2{top:64%;right:4%;width:34vw;animation-delay:-3s;transform:rotate(-14deg);opacity:.35}
+.streak.s3{top:38%;left:-12%;width:30vw;animation-delay:-5s;transform:rotate(-14deg);opacity:.28}
+@keyframes streak{from{translate:-36px 10px}to{translate:44px -12px}}
+h1{font-size:clamp(3rem,8.2vw,6.4rem);line-height:.98;letter-spacing:-2px;text-transform:uppercase}
+h1 .grad{filter:drop-shadow(0 0 26px hsl(var(--hue) 92% 63%/.28))}
+.hero .phone{width:min(300px,82vw);box-shadow:0 44px 110px rgba(0,0,0,.65),0 0 70px hsl(var(--hue) 92% 63%/.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.chip{position:absolute;z-index:4;padding:10px 14px;border-radius:16px;background:rgba(10,14,34,.66);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 42px rgba(0,0,0,.4);font-size:.82rem;font-weight:700;pointer-events:none;animation:chipfloat 5.5s ease-in-out infinite}
+.chip b{display:block;font-family:Sora,sans-serif;font-size:1rem;color:var(--accent)}
+.chip.c1{right:31%;top:13%;transform:translate(calc(var(--px,0)*14px),calc(var(--py,0)*10px))}
+.chip.c2{right:2%;top:34%;animation-delay:-2s;transform:translate(calc(var(--px,0)*-18px),calc(var(--py,0)*14px))}
+.chip.c3{right:29%;bottom:9%;animation-delay:-4s;transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*-12px))}
+@keyframes chipfloat{50%{margin-top:-10px}}
+.sec-head h2{font-size:clamp(2rem,5vw,3.35rem);letter-spacing:-1px;line-height:1.05}
+.reveal{transition-delay:var(--d,0ms)}
+.card,.why .item,.step{transition:transform .25s,border-color .2s,opacity .7s ease}
+@media(max-width:1100px){.chip.c1{right:36%}.chip.c3{right:34%}}
+@media(max-width:860px){.hero{min-height:auto}h1{font-size:clamp(2.7rem,13vw,4.4rem)}.chip{display:none}.streak{width:80vw}}
+@media(prefers-reduced-motion:reduce){.streak,.chip{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="grain" aria-hidden="true"></div>
 <div id="glow" aria-hidden="true"></div>
@@ -300,7 +326,7 @@ section[id]{scroll-margin-top:84px}
   <a class="btn btn-gold magnetic" href="https://www.fiverr.com/fahimim" target="_blank" rel="noopener">Hire Me on Fiverr</a>
 </nav></div></header>
 
-<div class="wrap"><section class="hero">
+<div class="wrap"><section class="hero" id="hero"><span class="streak s1" aria-hidden="true"></span><span class="streak s2" aria-hidden="true"></span><span class="streak s3" aria-hidden="true"></span>
   <div>
     <div class="badge"><i></i>Video Editor &amp; Story Creator · Bangladesh</div>
     <h1><span class="word" style="animation-delay:.05s">Short</span> <span class="word" style="animation-delay:.15s">videos</span> <span class="word" style="animation-delay:.25s">that</span><br><span class="word grad" style="animation-delay:.4s">stop the scroll.</span></h1>
@@ -324,6 +350,7 @@ section[id]{scroll-margin-top:84px}
     <div class="cap"><span>Careful <em>wins</em> again!</span></div>
     <div class="bar"><i></i></div>
   </div>
+  <div class="chip c1" aria-hidden="true"><b>3s hook</b>first frame</div><div class="chip c2" aria-hidden="true"><b>Word-synced</b>captions</div><div class="chip c3" aria-hidden="true"><b>From $10</b>ready to post</div>
 </section></div>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track">
@@ -648,6 +675,26 @@ if(!reduced && matchMedia('(pointer:fine)').matches){
   links.forEach(function(a){var sec=document.getElementById(a.dataset.section);if(sec)spy.observe(sec)});
   addEventListener('resize',function(){light(active)});
   light(0);
+})();
+
+// cinematic motion: scroll progress, hero parallax, reveal stagger
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('.grid,.why,.steps,.ba-layout').forEach(function(g){
+    Array.prototype.forEach.call(g.children,function(el,i){el.style.setProperty('--d',(i*90)+'ms');});
+  });
+  var hero=document.getElementById('hero'),phone=hero?hero.querySelector('.phone'):null;
+  if(hero&&phone&&!reduced&&matchMedia('(pointer:fine)').matches){
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      hero.style.setProperty('--px',x.toFixed(3));hero.style.setProperty('--py',y.toFixed(3));
+      phone.style.animation='none';
+      phone.style.transform='perspective(900px) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg) rotate(2deg) translateY(-6px)';
+    });
+    hero.addEventListener('pointerleave',function(){phone.style.transform='';phone.style.animation='';hero.style.setProperty('--px',0);hero.style.setProperty('--py',0);});
+  }
 })();
 </script>
 </body>
