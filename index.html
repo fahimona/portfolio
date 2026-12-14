@@ -170,6 +170,65 @@ footer a:hover{color:var(--gold)}
 .otp-reset{margin-top:14px;cursor:pointer;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:10px 22px;border-radius:999px;font:700 .92rem Inter,sans-serif;backdrop-filter:blur(10px);transition:border-color .2s,color .2s;position:relative}
 .otp-reset:hover{border-color:var(--accent);color:var(--accent)}
 .otp-reset:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Before/After slider + channel image accordion (Charles Liu effects, Fahim Learn) */
+.ba-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;max-width:920px;margin:0 auto}
+.ba-copy h3{font-family:Sora,sans-serif;font-size:1.35rem;margin-bottom:12px}
+.ba-copy p{color:var(--muted);margin-bottom:16px}
+.ba-copy li{color:var(--muted);margin:0 0 10px 20px}
+.ba-copy li b{color:#fff}
+.ba-stage{justify-self:center;text-align:center}
+.ba-phone{--pos:50%;position:relative;width:min(300px,84vw);aspect-ratio:9/16;border-radius:36px;border:1px solid rgba(255,255,255,.3);overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);cursor:ew-resize;touch-action:none;user-select:none;-webkit-user-select:none;background:#111}
+.ba-phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:20px;border-radius:999px;background:#05070f;z-index:6}
+.ba-layer{position:absolute;inset:0}
+.ba-raw{background:linear-gradient(170deg,#3a3f4a,#23262e 60%,#2e2a33);filter:saturate(.25) brightness(.82)}
+.ba-edited{background:linear-gradient(165deg,#1b2450,#0d1230 55%,#2b1440);clip-path:inset(0 0 0 var(--pos))}
+.ba-scene{position:absolute;inset:0}
+.ba-edited .ba-scene{background:radial-gradient(220px 220px at 78% 16%,hsl(var(--hue) 92% 63% / .55),transparent 60%),radial-gradient(260px 260px at 10% 80%,rgba(123,97,255,.55),transparent 62%)}
+.ba-sun{position:absolute;top:58px;right:32px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8e4d8,#9a958a)}
+.ba-edited .ba-sun{background:radial-gradient(circle at 35% 35%,#fff3c4,var(--gold));box-shadow:0 0 46px hsl(var(--hue) 92% 63% / .8)}
+.ba-hill{position:absolute;left:-30%;right:-30%;bottom:-10%;height:44%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#4a5548,#2c332c)}
+.ba-edited .ba-hill{background:linear-gradient(180deg,#1e9a7d,#0d4a55)}
+.ba-road{position:absolute;left:0;right:0;bottom:16%;height:34px;background:rgba(0,0,0,.28);transform:rotate(-3deg) scale(1.1)}
+.ba-edited .ba-road{background:rgba(0,0,0,.4);border-block:2px dashed hsl(var(--hue) 92% 70% / .8)}
+.ba-char{position:absolute;bottom:30%;left:50%;transform:translateX(-50%);font-size:72px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.4))}
+.ba-edited .ba-char{animation:bounce 1.6s ease-in-out infinite}
+.ba-peel{position:absolute;bottom:24%;left:63%;font-size:34px}
+.ba-hook{position:absolute;top:46px;left:14px;right:14px;text-align:center;font-family:Sora,sans-serif;font-weight:800;font-size:1.12rem;line-height:1.25;text-shadow:0 3px 14px rgba(0,0,0,.75);z-index:2}
+.ba-cap{position:absolute;left:12px;right:12px;bottom:58px;text-align:center;z-index:2;font-weight:800}
+.ba-cap span{background:rgba(0,0,0,.65);padding:5px 10px;border-radius:9px}
+.ba-cap em{font-style:normal;color:var(--gold)}
+.ba-badge{position:absolute;z-index:2;font-family:Sora,sans-serif;font-weight:800;font-size:.72rem;padding:5px 10px;border-radius:999px;color:#1c1204;background:linear-gradient(120deg,var(--accent),var(--accent2));box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(-6deg)}
+.ba-badge.b1{top:128px;left:16px}.ba-badge.b2{top:196px;right:14px;transform:rotate(5deg)}
+.ba-stamp{position:absolute;top:48px;left:16px;color:rgba(255,255,255,.55);font:600 .72rem Inter,sans-serif;letter-spacing:1px}
+.ba-label{position:absolute;top:44px;z-index:5;font-family:Sora,sans-serif;font-weight:800;font-size:.72rem;letter-spacing:2px;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);pointer-events:none}
+.ba-label.raw{left:14px;top:auto;bottom:18px}
+.ba-label.ed{right:14px;top:auto;bottom:18px;color:var(--gold);border-color:hsl(var(--hue) 92% 63% / .7)}
+.ba-divider{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.7);z-index:5;pointer-events:none}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#171106;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.ba-range{width:min(300px,84vw);margin-top:18px;accent-color:var(--accent);cursor:ew-resize}
+.ba-range:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.ba-hint{color:var(--muted);font-size:.85rem;margin-top:6px}
+/* image accordion channels */
+.accordion{display:flex;gap:12px;height:350px;max-width:980px;margin:0 auto}
+.chan-strip{flex:1;position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;color:var(--ink);font-family:Inter,sans-serif;padding:0;transition:flex .65s cubic-bezier(.2,.85,.25,1),border-color .25s;min-width:0}
+.chan-strip:nth-child(1){background:linear-gradient(165deg,#3a1450,#160b2e 60%,#0d1230)}
+.chan-strip:nth-child(2){background:linear-gradient(165deg,#5a2a12,#2b1408 60%,#170d18)}
+.chan-strip:nth-child(3){background:linear-gradient(165deg,#0b3d4d,#08222e 60%,#0d1230)}
+.chan-strip::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 300px at 80% 8%,hsl(var(--hue) 92% 63% / .32),transparent 62%)}
+.chan-strip.active{flex:3.4;border-color:hsl(var(--hue) 92% 63% / .65)}
+.chan-strip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chan-emoji{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:2rem;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.chan-vlabel{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:Sora,sans-serif;font-weight:800;letter-spacing:1px;white-space:nowrap;opacity:1;transition:opacity .3s}
+.chan-strip.active .chan-vlabel{opacity:0}
+.chan-body{position:absolute;left:0;right:0;bottom:0;padding:26px;opacity:0;transform:translateY(16px);transition:opacity .4s .15s,transform .4s .15s;pointer-events:none}
+.chan-strip.active .chan-body{opacity:1;transform:none}
+.chan-body .where{color:var(--gold);font-weight:700;font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
+.chan-body h3{font-family:Sora,sans-serif;font-size:1.35rem;margin:6px 0}
+.chan-body p{color:#d6dcf2;font-size:.95rem;max-width:430px}
+@media(max-width:860px){.ba-layout{grid-template-columns:1fr;text-align:center}.ba-copy li{text-align:left}}
+@media(max-width:560px){.accordion{height:320px;gap:8px}.chan-body{padding:18px}.chan-body h3{font-size:1.08rem}.chan-body p{font-size:.86rem}.chan-vlabel{font-size:.82rem;bottom:14px}.chan-emoji{font-size:1.5rem;top:14px}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.word{opacity:1;transform:none}}
 </style>
 </head>
@@ -258,6 +317,33 @@ footer a:hover{color:var(--gold)}
   </div>
 </div></section>
 
+
+<section id="before-after"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Before / After</div><h2>Drag: raw clip vs edited</h2><p>Same scene, two worlds. Drag the divider and see what editing actually adds.</p></div>
+  <div class="ba-layout">
+    <div class="ba-copy reveal">
+      <h3>Raw footage is only half the video</h3>
+      <p>Viewers decide in the first 3 seconds. The edit is what makes them stay:</p>
+      <ul>
+        <li><b>Hook text</b> in the first frame — no guessing what happens</li>
+        <li><b>Word-synced captions</b> — watchable on mute, in any feed</li>
+        <li><b>Sound-effect badges &amp; punch</b> — colour, zoom and timing</li>
+      </ul>
+      <a class="btn btn-gold magnetic" href="https://www.fiverr.com/fahimim/edit-engaging-youtube-shorts-and-instagram-reels-with-captions" target="_blank" rel="noopener">Get This Edit — $10</a>
+    </div>
+    <div class="ba-stage reveal">
+      <div class="ba-phone" id="baPhone" aria-hidden="true">
+        <div class="ba-layer ba-raw"><div class="ba-scene"><div class="ba-sun"></div><div class="ba-hill"></div><div class="ba-road"></div><div class="ba-char">🏃</div><div class="ba-peel">🍌</div><div class="ba-stamp">REC ● 00:07</div></div></div>
+        <div class="ba-layer ba-edited"><div class="ba-scene"><div class="ba-sun"></div><div class="ba-hill"></div><div class="ba-road"></div><div class="ba-char">🏃</div><div class="ba-peel">🍌</div><div class="ba-hook">HE NEVER<br>LOOKED DOWN! 😱</div><span class="ba-badge b1">BOING! 🔊</span><span class="ba-badge b2">SFX ✓</span><div class="ba-cap"><span>Careful <em>wins</em> again!</span></div></div></div>
+        <span class="ba-label raw">RAW</span><span class="ba-label ed">EDITED</span>
+        <div class="ba-divider"><span class="ba-handle">⇔</span></div>
+      </div>
+      <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" step="1" aria-label="Before after slider: drag to reveal raw clip or edited version">
+      <div class="ba-hint">← Drag on the phone, or use the slider / arrow keys →</div>
+    </div>
+  </div>
+</div></section>
+
 <section id="why"><div class="wrap">
   <div class="sec-head reveal"><div class="kicker">Why Me</div><h2>Built like a creator, delivered like a pro</h2></div>
   <div class="why">
@@ -294,10 +380,19 @@ footer a:hover{color:var(--gold)}
 
 <section id="channels"><div class="wrap">
   <div class="sec-head reveal"><div class="kicker">Proof of Work</div><h2>My own channels</h2><p>Growing channels, published daily. This is where every technique I sell gets tested first.</p></div>
-  <div class="channels">
-    <div class="channel reveal"><div class="where">YouTube · @T33Nsh</div><h3>T33N Fails USA</h3><p>Funny fail Shorts and original cartoon episodes in English — two uploads a day, with hooks, captions and pinned-comment funnels on every video.</p></div>
-    <div class="channel reveal"><div class="where">Facebook Page</div><h3 class="bn">ছোট্ট গল্প, বড় অনুভূতি</h3><p>Original emotional 2D story videos in Bangla, published daily — one everyday object, one number, one family twist.</p></div>
-    <div class="channel reveal"><div class="where">Facebook Page</div><h3 class="bn">বিশ্ব পরিচিতি</h3><p>A daily country series in Bangla — maps, population, fun facts and the surprising laws of each country, with a signature globe opening.</p></div>
+  <div class="accordion reveal" id="chanAccordion">
+    <button class="chan-strip active" type="button" aria-expanded="true" aria-label="T33N Fails USA, YouTube channel">
+      <span class="chan-emoji" aria-hidden="true">😂</span><span class="chan-vlabel">T33N Fails USA</span>
+      <span class="chan-body"><span class="where">YouTube · @T33Nsh</span><h3>T33N Fails USA</h3><p>Funny fail Shorts and original cartoon episodes in English — two uploads a day, with hooks, captions and pinned-comment funnels on every video.</p></span>
+    </button>
+    <button class="chan-strip" type="button" aria-expanded="false" aria-label="ছোট্ট গল্প, বড় অনুভূতি, Facebook Page">
+      <span class="chan-emoji" aria-hidden="true">❤️</span><span class="chan-vlabel bn">ছোট্ট গল্প, বড় অনুভূতি</span>
+      <span class="chan-body"><span class="where">Facebook Page</span><h3 class="bn">ছোট্ট গল্প, বড় অনুভূতি</h3><p>Original emotional 2D story videos in Bangla, published daily — one everyday object, one number, one family twist.</p></span>
+    </button>
+    <button class="chan-strip" type="button" aria-expanded="false" aria-label="বিশ্ব পরিচিতি, Facebook Page">
+      <span class="chan-emoji" aria-hidden="true">🌍</span><span class="chan-vlabel bn">বিশ্ব পরিচিতি</span>
+      <span class="chan-body"><span class="where">Facebook Page</span><h3 class="bn">বিশ্ব পরিচিতি</h3><p>A daily country series in Bangla — maps, population, fun facts and the surprising laws of each country, with a signature globe opening.</p></span>
+    </button>
   </div>
 </div></section>
 
@@ -428,6 +523,45 @@ if(!reduced && matchMedia('(pointer:fine)').matches){
   document.getElementById('otpReset').addEventListener('click',function(){
     slots.forEach(function(s){s.value=''});
     refresh();slots[0].focus();
+  });
+})();
+
+// Before/After slider: drag on phone (pointer+touch) synced with keyboard range
+(function(){
+  var phone=document.getElementById('baPhone'),range=document.getElementById('baRange');
+  if(!phone||!range)return;
+  function setPos(pct){
+    pct=Math.max(0,Math.min(100,pct));
+    phone.style.setProperty('--pos',pct+'%');
+    if(+range.value!==Math.round(pct))range.value=Math.round(pct);
+  }
+  range.addEventListener('input',function(){setPos(+range.value)});
+  var dragging=false;
+  function fromEvent(e){
+    var r=phone.getBoundingClientRect();
+    setPos((e.clientX-r.left)/r.width*100);
+  }
+  phone.addEventListener('pointerdown',function(e){dragging=true;phone.setPointerCapture(e.pointerId);fromEvent(e)});
+  phone.addEventListener('pointermove',function(e){if(dragging)fromEvent(e)});
+  ['pointerup','pointercancel'].forEach(function(ev){phone.addEventListener(ev,function(){dragging=false})});
+})();
+// Channel image accordion: hover (fine pointer) or tap/click/keyboard to expand
+(function(){
+  var strips=Array.prototype.slice.call(document.querySelectorAll('.chan-strip'));
+  if(!strips.length)return;
+  function activate(strip){
+    strips.forEach(function(s){
+      var on=s===strip;
+      s.classList.toggle('active',on);
+      s.setAttribute('aria-expanded',on?'true':'false');
+    });
+  }
+  strips.forEach(function(strip){
+    strip.addEventListener('click',function(){activate(strip)});
+    strip.addEventListener('focus',function(){activate(strip)});
+    if(matchMedia('(pointer:fine)').matches){
+      strip.addEventListener('pointerenter',function(){activate(strip)});
+    }
   });
 })();
 </script>
