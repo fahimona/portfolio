@@ -55,10 +55,13 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(46,196,182,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 h1{font-family:Sora,sans-serif;font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;font-weight:800;letter-spacing:-.8px}
-h1 .grad{background:linear-gradient(92deg,var(--gold),var(--coral),var(--violet),var(--teal),var(--gold));background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+h1 .grad{color:var(--gold)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){h1 .grad{background:linear-gradient(92deg,var(--gold),var(--coral),var(--violet),var(--teal),var(--gold));background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}}
 @keyframes shine{to{background-position:280% 0}}
-.word{display:inline-block;opacity:0;transform:translateY(26px) rotate(2deg);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
+.word{display:inline-block;opacity:1;transform:none;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotate(2deg)}to{opacity:1;transform:none}}
+/* .grad's shine must not replace .word's rise (it left this span at opacity:0) */
+h1 .word.grad{animation:rise .7s cubic-bezier(.2,.8,.2,1) both,shine 7s linear infinite}
 .hero p{max-width:640px;margin:22px 0 30px;color:var(--muted);font-size:1.08rem}
 .hero p b{color:var(--ink)}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
@@ -260,7 +263,7 @@ footer a:hover{color:var(--gold)}
 }
 section[id]{scroll-margin-top:84px}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.word{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.word{opacity:1;transform:none}}
 
 /* cinematic animated upgrade (Tesla-style premium hero, original) */
 #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--coral));box-shadow:0 0 14px hsl(var(--hue) 92% 63%/.8)}
