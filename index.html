@@ -335,6 +335,11 @@ h1 .grad{filter:drop-shadow(0 0 26px hsl(var(--hue) 92% 63%/.28))}
 .tco-card span{position:relative;z-index:1;color:#ffe1a1;font-size:.72rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
 @media(max-width:700px){.tco-stage{height:460px}.tco-copy{left:22px;right:22px;bottom:34px}.tco-art{right:8%;top:30%;font-size:6.2rem}.tco-cards{grid-template-columns:repeat(2,1fr)}.tco-card{height:92px}}
 @media(prefers-reduced-motion:reduce){.tco-slide,.tco-card{transition:none!important}.tco-slide.active .tco-art{animation:none!important}}
+
+/* Particle portrait/monogram hero (Fahim Learn, original canvas) */
+.hero{position:relative;isolation:isolate}
+#particles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9;pointer-events:none}
+@media(max-width:860px){#particles{opacity:.55}}
 </style>
 </head>
 <body>
@@ -376,7 +381,7 @@ h1 .grad{filter:drop-shadow(0 0 26px hsl(var(--hue) 92% 63%/.28))}
   <a class="nav-fiverr" href="https://www.fiverr.com/fahimim" target="_blank" rel="noopener">Fiverr profile</a>
 </nav></div></header>
 
-<div class="wrap"><section class="hero" id="hero"><span class="streak s1" aria-hidden="true"></span><span class="streak s2" aria-hidden="true"></span><span class="streak s3" aria-hidden="true"></span>
+<div class="wrap"><section class="hero" id="hero"><canvas id="particles" aria-hidden="true"></canvas><span class="streak s1" aria-hidden="true"></span><span class="streak s2" aria-hidden="true"></span><span class="streak s3" aria-hidden="true"></span>
   <div>
     <div class="badge"><i></i>Video Editor &amp; Story Creator · Bangladesh</div>
     <h1><span class="word" style="animation-delay:.05s">Short</span> <span class="word" style="animation-delay:.15s">videos</span> <span class="word" style="animation-delay:.25s">that</span><br><span class="word grad" style="animation-delay:.4s">stop the scroll.</span></h1>
@@ -800,6 +805,50 @@ if(!reduced && matchMedia('(pointer:fine)').matches){
   root.addEventListener('focusout',function(e){if(!root.contains(e.relatedTarget))play();});
   document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else play();});
   show(0);play();
+})();
+</script>
+
+<script>
+(function(){
+var c=document.getElementById('particles');if(!c)return;var x=c.getContext('2d');
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var W,H,pts=[],mouse={x:-999,y:-999},running=true,raf;
+function targets(){
+ var off=document.createElement('canvas');off.width=W;off.height=H;var o=off.getContext('2d');
+ var mobile=W<700;var size=mobile?Math.min(W*.62,300):Math.min(H*.92,430);
+ o.font='800 '+size+'px Sora, sans-serif';o.textAlign='center';o.textBaseline='middle';
+ o.fillText('F',mobile?W/2:W*.78,H/2);
+ var d=o.getImageData(0,0,W,H).data,out=[],step=mobile?7:5;
+ for(var yy=0;yy<H;yy+=step)for(var xx=0;xx<W;xx+=step){if(d[(yy*W+xx)*4+3]>120)out.push([xx,yy]);}
+ return out;
+}
+function build(){
+ var r=c.parentElement.getBoundingClientRect();W=Math.max(320,Math.floor(r.width));H=Math.max(320,Math.floor(r.height));
+ c.width=W;c.height=H;var t=targets();var cap=W<700?700:1500;
+ if(t.length>cap){var keep=[];for(var i=0;i<cap;i++)keep.push(t[Math.floor(i*t.length/cap)]);t=keep;}
+ pts=t.map(function(p,i){return{x:Math.random()*W,y:Math.random()*H,tx:p[0],ty:p[1],vx:0,vy:0,r:1+Math.random()*1.6,h:38+Math.random()*28};});
+ if(reduced)draw(true);
+}
+function draw(still){
+ x.clearRect(0,0,W,H);
+ for(var i=0;i<pts.length;i++){var p=pts[i];
+  if(still){p.x=p.tx;p.y=p.ty;}
+  else{
+   var dx=p.tx-p.x,dy=p.ty-p.y;p.vx+=dx*.012;p.vy+=dy*.012;
+   var mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;
+   if(md<8100){var f=(8100-md)/8100*2.2;p.vx+=mx/Math.sqrt(md+1)*f;p.vy+=my/Math.sqrt(md+1)*f;}
+   p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+  }
+  x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='hsla('+p.h+',95%,68%,.85)';x.fill();
+ }
+ if(!still&&running)raf=requestAnimationFrame(function(){draw(false);});
+}
+c.parentElement.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+c.parentElement.addEventListener('pointerleave',function(){mouse.x=-999;mouse.y=-999;});
+new IntersectionObserver(function(en){running=en[0].isIntersecting&&!document.hidden;if(running&&!reduced){cancelAnimationFrame(raf);draw(false);}}).observe(c);
+document.addEventListener('visibilitychange',function(){running=!document.hidden;if(running&&!reduced)draw(false);});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,180);});
+build();if(!reduced)draw(false);
 })();
 </script>
 </body>
