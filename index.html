@@ -52,6 +52,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,10,24,.72);backdrop-fi
 nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
 .logo{font-family:Sora,sans-serif;font-weight:800;font-size:1.18rem}
 .logo span{color:var(--gold)}
+.nav-fiverr{font-weight:700;color:var(--gold);border-bottom:2px solid transparent}.nav-fiverr:hover{border-color:var(--gold)}
 .navlinks{display:flex;gap:22px;font-size:.95rem;color:var(--muted);flex-wrap:wrap}
 .navlinks a{position:relative;padding:2px 0}
 .navlinks a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
@@ -252,6 +253,7 @@ footer a:hover{color:var(--gold)}
 .lantern-nav{display:none}
 @media(min-width:1240px){
   body{padding-left:178px}
+  .navlinks{display:none} /* UX fix: lantern rail already navigates */
   .lantern-nav{display:block;position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:25;width:142px;padding:20px 14px 20px 34px;border:1px solid var(--line);border-radius:24px;background:rgba(7,10,24,.66);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 22px 52px rgba(0,0,0,.35)}
   .lantern-nav .rail{position:absolute;left:17px;top:18px;bottom:18px;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,hsl(var(--hue) 92% 63% / .55),transparent)}
   .lantern{position:absolute;left:5px;top:0;width:26px;height:38px;transform:translateY(28px);transition:transform .55s cubic-bezier(.2,.9,.25,1.15);pointer-events:none;filter:drop-shadow(0 0 12px hsl(var(--hue) 95% 65% / .75));z-index:2}
@@ -371,7 +373,7 @@ h1 .grad{filter:drop-shadow(0 0 26px hsl(var(--hue) 92% 63%/.28))}
 <header><div class="wrap"><nav>
   <div class="logo">Fahim<span>.</span>Hossen</div>
   <div class="navlinks"><a href="#services">Services</a><a href="#products">Products</a><a href="#channels">My Channels</a><a href="#how">How It Works</a></div>
-  <a class="btn btn-gold magnetic" href="https://www.fiverr.com/fahimim" target="_blank" rel="noopener">Hire Me on Fiverr</a>
+  <a class="nav-fiverr" href="https://www.fiverr.com/fahimim" target="_blank" rel="noopener">Fiverr profile</a>
 </nav></div></header>
 
 <div class="wrap"><section class="hero" id="hero"><span class="streak s1" aria-hidden="true"></span><span class="streak s2" aria-hidden="true"></span><span class="streak s3" aria-hidden="true"></span>
@@ -433,6 +435,7 @@ h1 .grad{filter:drop-shadow(0 0 26px hsl(var(--hue) 92% 63%/.28))}
   <div class="sec-head reveal"><div class="kicker">Services</div><h2>What I can make for you</h2><p>Fixed starting prices, ordered safely through Fiverr. Message me there first if you want something custom.</p></div>
   <div class="grid">
     <div class="card tilt reveal">
+      <span class="tag">Start here</span>
       <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5c451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><polygon points="10.5 8.5 15.5 12 10.5 15.5" fill="#f5c451" stroke="none"/></svg></div>
       <h3>Shorts &amp; Reels Editing</h3><p>Engaging YouTube Shorts and Instagram Reels with word-synced captions, a hook in the first 3 seconds, sound effects and a clean, punchy cut.</p>
       <div class="price">$10 <small>starting price</small></div>
